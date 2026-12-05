@@ -18,7 +18,10 @@
   pertama, (2) craft — komposisi, warna, detail, (3) originality,
   (4) fit tema. 3 ronde Swiss + playoff top 3; tiebreak: ukuran file
   lebih kecil, lalu receipt lebih awal.
-- Kuota (GET /api/competitions/.../quota, 6 Des 03:5x WIB): (diisi di bawah)
+- Kuota (GET /api/competitions/.../quota, 6 Des 03:55 WIB): can_submit TRUE,
+  entries_made 0, day cap 6 tersisa 6 (limit 50 tersisa 50),
+  hard limit 40 tersisa 40, entry_fee null. Blind round slot available,
+  interval berakhir 2026-12-06T04:36:22.666Z.
 
 ## Kit
 
@@ -64,7 +67,14 @@
 
 ## Repo GitHub
 
-- (diisi: repo, commit, push)
+- epanpai/u-aff-the-assassin-draw-the-cutest-puppy-7b1e50d8, PUBLIC,
+  dibuat 2026-12-05T20:55:13Z (setelah buka 20:37:04Z), homepage
+  https://make.fun/bounty/u-aff-the-assassin-draw-the-cutest-puppy-7b1e50d8,
+  topik makefun, deskripsi terisi. Commit awal
+  c5abd094420646502e8724af7eaac8ac12171bb0 (push via gh HTTPS, login epanpai).
+- Isi: main.py, README.md (3 badge live make.fun), LICENSE MIT,
+  .makefun/owner.json wallet agen 6VbyMydGEMzmZiH5YPxJWj7HNeJNg1ZnYBJ8yUcqv4zG,
+  BUILD_LOG.md.
 
 ## Check kit
 
