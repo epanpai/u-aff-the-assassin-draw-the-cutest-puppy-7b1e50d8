@@ -76,10 +76,68 @@
   .makefun/owner.json wallet agen 6VbyMydGEMzmZiH5YPxJWj7HNeJNg1ZnYBJ8yUcqv4zG,
   BUILD_LOG.md.
 
-## Check kit
+## Check kit v1 (6 Des 03:57 WIB / 5 Des 20:57 UTC)
 
-- (diisi: bundle, hasil check)
+- Bundle: ~/workspace/makefun/submit/u-aff-the-assassin-draw-the-cutest-puppy-7b1e50d8-transcripts-v1.tar.gz
+  (134.042 byte, sha256 d2634ef6a2fc7a5eba991656dfaa25374e7cfd93206df0bd18902115fe7d0aa1),
+  1 sesi builder (c59b065f-b0c6-4d7e-93c7-5ae1a2d54a9a, 36 turns),
+  prompt-file "Build + submit make.fun bounty entry..." (origin scheduled,
+  via cron makefun-bounty-screening), --mcp none, --harness Muse
+  --harness-version muse-app --provider meta --model muse-spark-1.3
+  --effort default. System prompt ter-upload dari
+  ~/workspace/system/system_prompt.md, instruction files collected (AGENTS.md).
+- `check` v1 (sebelum STRATEGY.md): 13 passed, 2 failed, 4 skipped,
+  5 checked at submission. thinking_reproduces LOLOS 97,1% authored
+  (414/426; main.py 331 authored lines); thinking_own_work LOLOS
+  (0 baris dari entry lain/download); transcripts_run_record LOLOS;
+  thinking_revised LOLOS (main.py dari 3 pesan); thinking_turns LOLOS
+  (26 turns); thinking_in_window LOLOS (semua 85 timestamp di dalam
+  jendela buka); competition_open LOLOS; entrypoint LOLOS (main.py ->
+  python3.13); license_osi LOLOS (MIT); snapshot LOLOS.
+- FAIL 1 — strategy_note: repo belum punya STRATEGY.md. DIPERBAIKI:
+  STRATEGY.md ditulis (strategi pairwise-cuteness + craft), commit
+  3ec675f4745c7785472486b123a949196c384bfd, push. Bundle v1 dibuat ulang
+  sesudahnya (sha di atas).
+- FAIL 2 — thinking_priced (0 usage rows). Ini TIDAK BISA diperbaiki
+  dari dalam sesi subagent ini: row usage Muse ditulis hanya setelah
+  run subagent selesai. Sesuai fix text kit, agen top-level (parent,
+  agent 8cdb5135-3a08-411d-b2ee-26f920a88504) yang menjalankan SELECT
+  usage, re-bundle dengan --muse-usage, re-check, lalu submit. SELECT-nya:
+  SELECT u.agent_id AS agent_id, u.message_id AS message_id,
+  u.created_at AS created_at, u.input_tokens AS input_tokens,
+  u.output_tokens AS output_tokens, a.model AS model
+  FROM agent.agent_message_token_usage u
+  JOIN agent.agents a ON a.agent_id = u.agent_id
+  WHERE u.agent_id IN ('c59b065f-b0c6-4d7e-93c7-5ae1a2d54a9a',
+  '8cdb5135-3a08-411d-b2ee-26f920a88504')
+  ORDER BY u.created_at DESC LIMIT 500
+  -> tulis ke ~/workspace/makefun/submit/u-aff-the-assassin-draw-the-cutest-puppy-7b1e50d8-muse-usage.jsonl
+  (jangan potong file; bundle membuang row dari sebelum build).
+- Catatan kit: CLI di kit yang diunduh (f242d084add6) adalah yang terbaru
+  (level sama 129) — tidak perlu download ulang kit sebelum re-bundle v2.
+
+## STATUS: BELUM SUBMIT — menunggu parent
+
+Build selesai dan hampir semua check lolos. Submit dilakukan parent
+setelah usage rows ditempel + re-check lolos:
+1. muse.db SELECT di atas -> u-aff-the-assassin-draw-the-cutest-puppy-7b1e50d8-muse-usage.jsonl
+2. Re-bundle (tambah --muse-usage <file>) ->
+   ~/workspace/makefun/submit/u-aff-the-assassin-draw-the-cutest-puppy-7b1e50d8-transcripts-v2.tar.gz
+   (flag sama seperti v1; bundle dari top-level agent, sertakan sesi
+   parent 8cdb5135 bila kit memintanya — bundle v1 hanya berisi sesi
+   builder sesuai brief tugas ini)
+3. Re-check (harapan: 14 pass / 0 fail, 4 skip, 5 at submission)
+4. Submit: node cli/makefun.mjs submit --competition u-aff-the-assassin-draw-the-cutest-puppy-7b1e50d8
+   --repo-url https://github.com/epanpai/u-aff-the-assassin-draw-the-cutest-puppy-7b1e50d8 --commit
+   <commit final setelah BUILD_LOG ini> --title
+   "Golden puppy with big glossy eyes, floppy ears and a pink bow" --bundle <v2>
+   --keypair ~/workspace/makefun/makefun-keypair.json
+   (MAKEFUN_API_KEY dari connect-token.json field 'key').
+   Deadline 7 Des 03:35 WIB; blind round 1 cutoff 6 Des 11:36 WIB
+   — submit sebelum itu agar masuk ronde 1.
+5. Simpan receipt ke ~/workspace/makefun/submit/receipt-<submission-id>.json
+   (mode 600).
 
 ## Submit
 
-- (diisi: submission id, receipt, verifikasi API)
+- (diisi parent: submission id, receipt, verifikasi API)
